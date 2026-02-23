@@ -1,17 +1,78 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}SymfoPop{% endblock %}</title>
+    
+    {# Integrem Bootstrap 5 via CDN per als estils #}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    {% block stylesheets %}
+    {% endblock %}
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
+    {% block javascripts %}
+        {# Integrem els scripts de Bootstrap per als components interactius #}
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    {% endblock %}
+</head>
+<body class="bg-light">
+    {# Barra de navegació principal #}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">SymfoPop 🛍️</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Inici</a>
+                    </li>
+                    
+                    {# Comprovem si l'usuari ha iniciat sessió #}
+                    {% if app.user %}
+                        {# Si està loguejat, mostrem el seu nom i les opcions de gestió #}
+                        <li class="nav-item">
+                            <span class="nav-link text-white fw-bold">Hola {{ app.user.name }}!</span>
+                        </li>
+                        <li class="nav-item">
+                            {# Deixem un # temporalment fins que creem la ruta d'Els meus productes #}
+                            <a class="nav-link text-warning" href="{{ path('app_product_my_index') }}">Els meus productes</a>
+                        </li>
+                        <li class="nav-item">
+                            {# Deixem un # temporalment fins que creem la ruta de Nou producte #}
+                            <a class="nav-link text-success" href="{{ path('app_product_new') }}">Nou producte</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-danger" href="{{ path('app_logout') }}">Logout</a>
+                        </li>
+                    {% else %}
+                        {# Si no ha iniciat sessió, mostrem els botons normals #}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_login') }}">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_register') }}">Registre</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        {# Zona per mostrar els missatges d'alerta (flash messages) de Symfony #}
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tancar"></button>
+                </div>
+            {% endfor %}
+        {% endfor %}
+
+        {# Aquest bloc és on s'inserirà el contingut específic de cada pàgina #}
         {% block body %}{% endblock %}
-    </body>
+    </div>
+</body>
 </html>

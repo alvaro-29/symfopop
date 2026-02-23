@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catàleg de Productes{% endblock %}
+
+{% block body %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4 gap-3">
+    <h1>Catàleg de Productes</h1>
+    
+    {# Formulari de cerca per títol. Fa una petició GET a la mateixa pàgina #}
+    <form method="get" action="{{ path('app_product_index') }}" class="d-flex w-100" style="max-width: 400px;">
+        <input type="text" name="q" class="form-control me-2" placeholder="Buscar per títol..." value="{{ searchQuery }}">
+        <button type="submit" class="btn btn-outline-primary">Buscar</button>
+        
+        {# Si hi ha una cerca activa, mostrem un botó per netejar-la #}
+        {% if searchQuery %}
+            <a href="{{ path('app_product_index') }}" class="btn btn-outline-danger ms-2" title="Netejar cerca">✕</a>
+        {% endif %}
+    </form>
+</div>
+
+{# Utilitzem el sistema de graella de Bootstrap per mostrar 3 targetes per fila en pantalles mitjanes #}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    
+    {# Bucle for per recórrer tots els productes que ens passa el controlador #}
+    {% for product in products %}
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                {# Imatge del producte amb una alçada fixa per mantenir el disseny uniforme #}
+                <img src="{{ product.image }}" class="card-img-top" alt="{{ product.title }}" style="height: 200px; object-fit: cover;">
+                
+                <div class="card-body">
+                    {# Títol i preu formatat #}
+                    <h5 class="card-title">{{ product.title }}</h5>
+                    <h6 class="card-subtitle mb-2 text-primary fw-bold">{{ product.price|number_format(2, ',', '.') }} €</h6>
+                    
+                    {# Utilitzem el filtre 'slice' de Twig per tallar la descripció a 60 caràcters i que no ocupi massa #}
+                    <p class="card-text">{{ product.description|slice(0, 60) ~ '...' }}</p>
+                </div>
+                
+                <div class="card-footer bg-transparent border-top-0">
+                    <small class="text-muted d-block mb-3">
+                        👤 {{ product.owner.name }} <br>
+                        📅 {{ product.createdAt|date('d/m/Y') }}
+                    </small>
+                    
+                    {# De moment posem un '#' a l'enllaç per evitar errors. Al proper pas crearem la ruta real #}
+                    <a href="{{ path('app_product_show', {'id': product.id}) }}" class="btn btn-outline-primary w-100">Veure detall</a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        {# Aquest missatge es mostrarà si la base de dades està buida #}
+        <div class="col-12">
+            <div class="alert alert-info">Encara no hi ha cap producte publicat.</div>
+        </div>
+    {% endfor %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{# Heretem del nostre layout principal #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Registre - SymfoPop{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white text-center py-3">
+                <h4 class="mb-0">Crea el teu compte 👤</h4>
+            </div>
+            <div class="card-body p-4">
+                
+                {# Iniciem el formulari de registre #}
+                {{ form_start(registrationForm) }}
+                    
+                    {# Mostrem errors globals del formulari #}
+                    {{ form_errors(registrationForm) }}
+
+                    <div class="mb-3">
+                        <label class="form-label">Nom complet</label>
+                        {{ form_widget(registrationForm.name, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Maria Garcia'}}) }}
+                        <div class="text-danger small mt-1">{{ form_errors(registrationForm.name) }}</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Correu electrònic</label>
+                        {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control', 'placeholder': 'correu@exemple.com'}}) }}
+                        <div class="text-danger small mt-1">{{ form_errors(registrationForm.email) }}</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Contrasenya (Mínim 6 caràcters)</label>
+                        {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'form-control'}}) }}
+                        <div class="text-danger small mt-1">{{ form_errors(registrationForm.plainPassword) }}</div>
+                    </div>
+
+                    <div class="mb-4 form-check">
+                        {{ form_widget(registrationForm.agreeTerms, {'attr': {'class': 'form-check-input'}}) }}
+                        <label class="form-check-label">Accepto els termes i condicions</label>
+                        <div class="text-danger small mt-1">{{ form_errors(registrationForm.agreeTerms) }}</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Registrar-me</button>
+                    
+                {{ form_end(registrationForm) }}
+
+            </div>
+            <div class="card-footer text-center py-3">
+                Ja tens compte? <a href="{{ path('app_login') }}" class="text-decoration-none">Inicia sessió</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

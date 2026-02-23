@@ -1,0 +1,35 @@
+{# Heretem del layout base #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.title }} - SymfoPop{% endblock %}
+
+{% block body %}
+<div class="row mt-4">
+    <div class="col-md-6">
+        {# Imatge a mida completa #}
+        <img src="{{ product.image }}" class="img-fluid rounded shadow" alt="{{ product.title }}">
+    </div>
+    
+    <div class="col-md-6">
+        <h1>{{ product.title }}</h1>
+        <h2 class="text-primary fw-bold mb-4">{{ product.price|number_format(2, ',', '.') }} €</h2>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Descripció</h5>
+                <p class="card-text">{{ product.description }}</p>
+            </div>
+        </div>
+
+        <p class="text-muted">
+            👤 Publicat per: <strong>{{ product.owner.name }}</strong><br>
+            📅 Data: {{ product.createdAt|date('d/m/Y') }}
+        </p>
+
+        {# Botó per tornar enrere utilitzant la funció path() de Twig #}
+        <a href="{{ path('app_product_index') }}" class="btn btn-outline-secondary mt-3">
+            &larr; Tornar al catàleg
+        </a>
+    </div>
+</div>
+{% endblock %}

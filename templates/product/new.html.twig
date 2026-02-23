@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nou Producte - SymfoPop{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-success">
+            <div class="card-header bg-success text-white text-center py-3">
+                <h4 class="mb-0">Publicar un nou anunci 📦</h4>
+            </div>
+            <div class="card-body p-4">
+                
+                {# Renderitzem el formulari. Symfony s'encarrega de pintar els camps automàticament #}
+                {{ form_start(form) }}
+                    
+                    {{ form_widget(form) }}
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-success btn-lg">Publicar producte</button>
+                        <a href="{{ path('app_product_index') }}" class="btn btn-outline-secondary">Cancel·lar</a>
+                    </div>
+                    
+                {{ form_end(form) }}
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

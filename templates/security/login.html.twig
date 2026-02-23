@@ -1,0 +1,67 @@
+{# Heretem del nostre layout principal #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Iniciar Sessió - SymfoPop{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white text-center py-3">
+                <h4 class="mb-0">Iniciar Sessió 🔐</h4>
+            </div>
+            <div class="card-body p-4">
+                
+                {# Formulari d'inici de sessió #}
+                <form method="post">
+                    
+                    {# Mostrem errors si l'email o la contrasenya són incorrectes #}
+                    {% if error %}
+                        <div class="alert alert-danger">
+                            {{ error.messageKey|trans(error.messageData, 'security') }}
+                        </div>
+                    {% endif %}
+
+                    {# Si l'usuari ja està loguejat, li mostrem un avís #}
+                    {% if app.user %}
+                        <div class="alert alert-info">
+                            Ja has iniciat sessió com a {{ app.user.userIdentifier }}. 
+                            <a href="{{ path('app_logout') }}">Tancar sessió</a>
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Correu electrònic</label>
+                        <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Contrasenya</label>
+                        <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
+                    </div>
+
+                    {# Token de seguretat CSRF (Molt important per evitar atacs!) #}
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                    {# Checkbox de Recorda'm (Remember me) #}
+                    <div class="mb-4 form-check">
+                        <input type="checkbox" name="_remember_me" id="remember_me" class="form-check-input">
+                        <label class="form-check-label" for="remember_me">
+                            Recorda'm
+                        </label>
+                    </div>
+
+                    <button class="btn btn-primary w-100" type="submit">
+                        Entrar
+                    </button>
+                </form>
+
+            </div>
+            <div class="card-footer text-center py-3">
+                {# De moment posem la ruta a mà, després la canviarem per la funció path() #}
+                No tens compte? <a href="/register" class="text-decoration-none">Registra't aquí</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
